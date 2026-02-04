@@ -1,0 +1,22 @@
+DirectoryIndex index.html
+
+# Passenger Configuration for Node.js
+PassengerAppRoot /home/u109567155/domains/whitesmoke-cattle-281594.hostingersite.com/public_html
+PassengerAppType node
+PassengerStartupFile app.js
+PassengerNodejs /usr/bin/node
+
+# Enable Rewrite Engine
+RewriteEngine On
+
+# Handle API requests
+RewriteCond %{REQUEST_URI} ^/api
+RewriteRule ^(.*)$ app.js [L]
+
+# Serve static files if they exist
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Fallback to index.html for React Router (SPA)
+RewriteRule ^ index.html [L]
